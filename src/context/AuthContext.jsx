@@ -16,12 +16,13 @@ export const AuthProvider = ({ children }) => {
     try {
       const saved = localStorage.getItem('ravi_sales_user');
       if (saved && saved !== 'undefined' && saved !== 'null') {
-        return JSON.parse(saved);
+        const parsed = JSON.parse(saved);
+        if (parsed) return parsed;
       }
     } catch (e) {
       console.warn('Failed to parse saved user from localStorage:', e);
     }
-    return DEFAULT_ADMIN;
+    return null;
   });
 
   const [loading, setLoading] = useState(false);
@@ -69,15 +70,15 @@ export const AuthProvider = ({ children }) => {
     if (newRole === 'salesman') {
       mockUser = {
         id: 'SM-001',
-        name: 'Rajesh Kumar',
-        email: 'rajesh@ravisales.com',
+        name: 'Rahul Sharma',
+        email: 'rahul.salesman@ravisales.com',
         role: 'salesman',
         token: 'mock-token-salesman'
       };
     } else if (newRole === 'shopkeeper') {
       mockUser = {
         id: 'CUST-001',
-        name: 'Ramesh Patel (Patel Store)',
+        name: 'Patel Store Owner',
         email: 'patelstore@gmail.com',
         role: 'shopkeeper',
         token: 'mock-token-shopkeeper'
@@ -87,11 +88,13 @@ export const AuthProvider = ({ children }) => {
     setUser(mockUser);
   };
 
+  const currentRole = user?.role ? String(user.role).toLowerCase() : '';
+
   return (
     <AuthContext.Provider value={{
       user,
       isAuthenticated: !!user,
-      role: user?.role || 'admin',
+      role: currentRole,
       login,
       logout,
       switchRole,

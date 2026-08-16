@@ -38,12 +38,13 @@ const Login = () => {
   const onSubmit = async (data) => {
     setLoading(true);
     try {
-      await login({ email: data.email, emailOrMobile: data.email, password: data.password, role: selectedRole });
-      showToast(`Logged in successfully as ${selectedRole.toUpperCase()}`, 'success');
+      const res = await login({ email: data.email, emailOrMobile: data.email, password: data.password, role: selectedRole });
+      const userRole = (res?.user?.role || selectedRole).toLowerCase();
+      showToast(`Logged in successfully as ${userRole.toUpperCase()}`, 'success');
 
-      if (selectedRole === 'admin') navigate('/admin/dashboard');
-      else if (selectedRole === 'salesman') navigate('/salesman/dashboard');
-      else navigate('/shopkeeper/home');
+      if (userRole === 'admin') navigate('/admin/dashboard', { replace: true });
+      else if (userRole === 'salesman') navigate('/salesman/dashboard', { replace: true });
+      else navigate('/shopkeeper/home', { replace: true });
     } catch (err) {
       showToast(err.message || 'Login failed. Please check credentials.', 'error');
     } finally {

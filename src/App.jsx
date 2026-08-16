@@ -45,6 +45,21 @@ import ShopkeeperTracking from './pages/shopkeeper/ShopkeeperTracking';
 import ShopkeeperPayments from './pages/shopkeeper/ShopkeeperPayments';
 import ShopkeeperProfile from './pages/shopkeeper/ShopkeeperProfile';
 
+import { useAuth } from './context/AuthContext';
+
+const RootRedirect = () => {
+  const { isAuthenticated, role } = useAuth();
+  const currentRole = (role || '').toLowerCase();
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (currentRole === 'salesman') return <Navigate to="/salesman/dashboard" replace />;
+  if (currentRole === 'shopkeeper') return <Navigate to="/shopkeeper/home" replace />;
+  return <Navigate to="/admin/dashboard" replace />;
+};
+
 function App() {
   return (
     <ErrorBoundary>
@@ -53,6 +68,9 @@ function App() {
           <ToastProvider>
             <CartProvider>
               <Routes>
+                {/* Root Route */}
+                <Route path="/" element={<RootRedirect />} />
+
                 {/* Public Routes */}
                 <Route path="/login" element={<Login />} />
 
@@ -103,7 +121,7 @@ function App() {
                 </Route>
 
                 {/* Default Fallback Redirect */}
-                <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
+                <Route path="*" element={<RootRedirect />} />
               </Routes>
             </CartProvider>
           </ToastProvider>

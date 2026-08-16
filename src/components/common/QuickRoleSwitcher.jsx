@@ -12,7 +12,7 @@ const QuickRoleSwitcher = () => {
     switchRole(newRole);
     if (newRole === 'admin') navigate('/admin/dashboard');
     else if (newRole === 'salesman') navigate('/salesman/dashboard');
-    else if (newRole === 'shopkeeper') navigate('/shopkeeper/products');
+    else if (newRole === 'shopkeeper') navigate('/shopkeeper/home');
   };
 
   return (

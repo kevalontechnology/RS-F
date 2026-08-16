@@ -3,7 +3,8 @@ import { Navigate, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const ProtectedRoute = ({ allowedRoles = [] }) => {
-  const { isAuthenticated, role, loading } = useAuth();
+  const { user, isAuthenticated, role, loading } = useAuth();
+  const currentRole = (role || user?.role || '').toLowerCase();
 
   if (loading) {
     return (
@@ -17,11 +18,13 @@ const ProtectedRoute = ({ allowedRoles = [] }) => {
     return <Navigate to="/login" replace />;
   }
 
-  if (allowedRoles.length > 0 && !allowedRoles.includes(role)) {
+  const normalizedAllowed = allowedRoles.map(r => r.toLowerCase());
+
+  if (normalizedAllowed.length > 0 && !normalizedAllowed.includes(currentRole)) {
     // Redirect according to user role
-    if (role === 'admin') return <Navigate to="/admin/dashboard" replace />;
-    if (role === 'salesman') return <Navigate to="/salesman/dashboard" replace />;
-    if (role === 'shopkeeper') return <Navigate to="/shopkeeper/home" replace />;
+    if (currentRole === 'admin') return <Navigate to="/admin/dashboard" replace />;
+    if (currentRole === 'salesman') return <Navigate to="/salesman/dashboard" replace />;
+    if (currentRole === 'shopkeeper') return <Navigate to="/shopkeeper/home" replace />;
     return <Navigate to="/login" replace />;
   }
 
