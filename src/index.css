@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    color: #1e293b;
+    background-color: #f4f6f9;
+  }
+}
+
+/* Custom Compact ERP Table & Form Styling */
+.erp-table-th {
+  @apply px-3 py-2 text-left text-xs font-semibold text-slate-700 bg-slate-100 border-b border-slate-300 uppercase tracking-wider select-none;
+}
+
+.erp-table-td {
+  @apply px-3 py-2.5 text-xs text-slate-700 border-b border-slate-200 whitespace-nowrap;
+}
+
+.erp-input {
+  @apply px-3 py-1.5 bg-white border border-slate-300 rounded text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-brand-600 focus:border-brand-600 w-full transition-colors disabled:bg-slate-100 disabled:text-slate-500;
+}
+
+.erp-btn {
+  @apply px-3 py-1.5 rounded text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer;
+}
+
+.erp-card {
+  @apply bg-white rounded border border-slate-200 shadow-sm p-4;
+}
+
+/* Scrollbar tweaks for dense data tables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
