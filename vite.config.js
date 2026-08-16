@@ -8,22 +8,34 @@ const fixMimeTypesPlugin = () => ({
   configureServer(server) {
     server.middlewares.use((req, res, next) => {
       const url = req.url || '';
-      if (/\.(js|jsx|mjs|ts|tsx)(\?.*)?$/.test(url)) {
-        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
-      } else if (/\.css(\?.*)?$/.test(url)) {
-        res.setHeader('Content-Type', 'text/css; charset=utf-8');
-      }
+      const originalSetHeader = res.setHeader;
+      res.setHeader = function (name, value) {
+        if (typeof name === 'string' && name.toLowerCase() === 'content-type') {
+          if (/\.(js|jsx|mjs|ts|tsx)(\?.*)?$/.test(url) || url.includes('/src/') || url.includes('@vite')) {
+            value = 'application/javascript; charset=utf-8';
+          } else if (/\.css(\?.*)?$/.test(url)) {
+            value = 'text/css; charset=utf-8';
+          }
+        }
+        return originalSetHeader.call(this, name, value);
+      };
       next();
     });
   },
   configurePreviewServer(server) {
     server.middlewares.use((req, res, next) => {
       const url = req.url || '';
-      if (/\.(js|jsx|mjs|ts|tsx)(\?.*)?$/.test(url)) {
-        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
-      } else if (/\.css(\?.*)?$/.test(url)) {
-        res.setHeader('Content-Type', 'text/css; charset=utf-8');
-      }
+      const originalSetHeader = res.setHeader;
+      res.setHeader = function (name, value) {
+        if (typeof name === 'string' && name.toLowerCase() === 'content-type') {
+          if (/\.(js|jsx|mjs|ts|tsx)(\?.*)?$/.test(url) || url.includes('/src/') || url.includes('@vite')) {
+            value = 'application/javascript; charset=utf-8';
+          } else if (/\.css(\?.*)?$/.test(url)) {
+            value = 'text/css; charset=utf-8';
+          }
+        }
+        return originalSetHeader.call(this, name, value);
+      };
       next();
     });
   }
