@@ -5,8 +5,10 @@ export const paymentService = {
   getAll: async () => {
     try {
       const res = await api.get('/payments');
-      return res.data;
-    } catch {
+      const data = res.data.data || res.data;
+      return { data: Array.isArray(data) ? data : (data.payments || []) };
+    } catch (err) {
+      console.warn('[Payment API] Fallback to mock adapter:', err?.message || err);
       return await mockAdapter.getPayments();
     }
   },
@@ -14,8 +16,9 @@ export const paymentService = {
   recordPayment: async (payload) => {
     try {
       const res = await api.post('/payments', payload);
-      return res.data;
-    } catch {
+      return res.data.data || res.data;
+    } catch (err) {
+      console.warn('[Payment API] Fallback to mock adapter:', err?.message || err);
       return await mockAdapter.recordPayment(payload);
     }
   }

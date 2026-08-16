@@ -1,7 +1,6 @@
 import axios from 'axios';
 
-// Centralized Axios Configuration
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://rs-b.onrender.com/api';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
 
 const api = axios.create({
   baseURL: API_BASE_URL,

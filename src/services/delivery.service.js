@@ -4,9 +4,11 @@ import { mockAdapter } from './mockAdapter';
 export const deliveryService = {
   getTodayDeliveries: async () => {
     try {
-      const res = await api.get('/delivery/today');
-      return res.data;
-    } catch {
+      const res = await api.get('/deliveries/today');
+      const data = res.data.data || res.data;
+      return { data: Array.isArray(data) ? data : (data.deliveries || []) };
+    } catch (err) {
+      console.warn('[Delivery API] Fallback to mock adapter:', err?.message || err);
       // Filter out orders that are in delivery pipeline
       const { data } = await mockAdapter.getOrders();
       const activeDeliveries = data.filter(o => 

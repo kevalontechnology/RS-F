@@ -14,17 +14,31 @@ const Login = () => {
   const [selectedRole, setSelectedRole] = useState('admin');
   const [loading, setLoading] = useState(false);
 
-  const { register, handleSubmit, formState: { errors } } = useForm({
+  const { register, handleSubmit, setValue, formState: { errors } } = useForm({
     defaultValues: {
       email: 'admin@ravisales.com',
-      password: 'password123'
+      password: 'AdminPassword123!'
     }
   });
+
+  const handleRoleSelect = (role) => {
+    setSelectedRole(role);
+    if (role === 'admin') {
+      setValue('email', 'admin@ravisales.com');
+      setValue('password', 'AdminPassword123!');
+    } else if (role === 'salesman') {
+      setValue('email', 'rahul.salesman@ravisales.com');
+      setValue('password', 'SalesmanPassword123!');
+    } else if (role === 'shopkeeper') {
+      setValue('email', 'patelstore@gmail.com');
+      setValue('password', 'ShopkeeperPassword123!');
+    }
+  };
 
   const onSubmit = async (data) => {
     setLoading(true);
     try {
-      await login({ email: data.email, password: data.password, role: selectedRole });
+      await login({ email: data.email, emailOrMobile: data.email, password: data.password, role: selectedRole });
       showToast(`Logged in successfully as ${selectedRole.toUpperCase()}`, 'success');
 
       if (selectedRole === 'admin') navigate('/admin/dashboard');
@@ -53,7 +67,7 @@ const Login = () => {
         <div className="grid grid-cols-3 bg-slate-100 border-b border-slate-200 p-1 text-2xs font-semibold text-slate-600">
           <button
             type="button"
-            onClick={() => setSelectedRole('admin')}
+            onClick={() => handleRoleSelect('admin')}
             className={`py-2 px-1 flex flex-col items-center gap-1 rounded transition-colors ${
               selectedRole === 'admin' ? 'bg-white text-brand-700 font-bold shadow-xs' : 'hover:text-slate-900'
             }`}
@@ -63,7 +77,7 @@ const Login = () => {
           </button>
           <button
             type="button"
-            onClick={() => setSelectedRole('salesman')}
+            onClick={() => handleRoleSelect('salesman')}
             className={`py-2 px-1 flex flex-col items-center gap-1 rounded transition-colors ${
               selectedRole === 'salesman' ? 'bg-white text-emerald-700 font-bold shadow-xs' : 'hover:text-slate-900'
             }`}
@@ -73,7 +87,7 @@ const Login = () => {
           </button>
           <button
             type="button"
-            onClick={() => setSelectedRole('shopkeeper')}
+            onClick={() => handleRoleSelect('shopkeeper')}
             className={`py-2 px-1 flex flex-col items-center gap-1 rounded transition-colors ${
               selectedRole === 'shopkeeper' ? 'bg-white text-amber-700 font-bold shadow-xs' : 'hover:text-slate-900'
             }`}

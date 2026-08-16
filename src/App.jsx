@@ -42,6 +42,8 @@ import ShopkeeperProducts from './pages/shopkeeper/ShopkeeperProducts';
 import ShopkeeperCart from './pages/shopkeeper/ShopkeeperCart';
 import ShopkeeperOrders from './pages/shopkeeper/ShopkeeperOrders';
 import ShopkeeperTracking from './pages/shopkeeper/ShopkeeperTracking';
+import ShopkeeperPayments from './pages/shopkeeper/ShopkeeperPayments';
+import ShopkeeperProfile from './pages/shopkeeper/ShopkeeperProfile';
 
 function App() {
   return (
@@ -95,6 +97,8 @@ function App() {
                     <Route path="cart" element={<ShopkeeperCart />} />
                     <Route path="orders" element={<ShopkeeperOrders />} />
                     <Route path="tracking/:id" element={<ShopkeeperTracking />} />
+                    <Route path="payments" element={<ShopkeeperPayments />} />
+                    <Route path="profile" element={<ShopkeeperProfile />} />
                   </Route>
                 </Route>
 

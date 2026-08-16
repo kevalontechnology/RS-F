@@ -5,8 +5,10 @@ export const routeService = {
   getAll: async () => {
     try {
       const res = await api.get('/routes');
-      return res.data;
-    } catch {
+      const data = res.data.data || res.data;
+      return { data: Array.isArray(data) ? data : (data.routes || []) };
+    } catch (err) {
+      console.warn('[Route API] Fallback to mock adapter:', err?.message || err);
       return await mockAdapter.getRoutes();
     }
   },
@@ -14,8 +16,9 @@ export const routeService = {
   getById: async (id) => {
     try {
       const res = await api.get(`/routes/${id}`);
-      return res.data;
-    } catch {
+      return res.data.data || res.data;
+    } catch (err) {
+      console.warn('[Route API] Fallback to mock adapter:', err?.message || err);
       return await mockAdapter.getRouteById(id);
     }
   },
@@ -23,8 +26,9 @@ export const routeService = {
   create: async (data) => {
     try {
       const res = await api.post('/routes', data);
-      return res.data;
-    } catch {
+      return res.data.data || res.data;
+    } catch (err) {
+      console.warn('[Route API] Fallback to mock adapter:', err?.message || err);
       return await mockAdapter.addRoute(data);
     }
   }

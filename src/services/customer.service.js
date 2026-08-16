@@ -5,8 +5,11 @@ export const customerService = {
   getAll: async (params = {}) => {
     try {
       const res = await api.get('/customers', { params });
-      return res.data;
-    } catch {
+      const data = res.data.data || res.data;
+      const total = res.data.pagination?.total || (Array.isArray(data) ? data.length : 0);
+      return { data, total };
+    } catch (err) {
+      console.warn('[Customer API] Fallback to mock adapter:', err?.message || err);
       return await mockAdapter.getCustomers(params);
     }
   },
@@ -14,8 +17,9 @@ export const customerService = {
   getById: async (id) => {
     try {
       const res = await api.get(`/customers/${id}`);
-      return res.data;
-    } catch {
+      return res.data.data || res.data;
+    } catch (err) {
+      console.warn('[Customer API] Fallback to mock adapter:', err?.message || err);
       return await mockAdapter.getCustomerById(id);
     }
   },
@@ -23,8 +27,9 @@ export const customerService = {
   create: async (data) => {
     try {
       const res = await api.post('/customers', data);
-      return res.data;
-    } catch {
+      return res.data.data || res.data;
+    } catch (err) {
+      console.warn('[Customer API] Fallback to mock adapter:', err?.message || err);
       return await mockAdapter.addCustomer(data);
     }
   }
