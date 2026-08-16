@@ -3,27 +3,40 @@ import { authService } from '../services/auth.service';
 
 const AuthContext = createContext(null);
 
+const DEFAULT_ADMIN = {
+  id: 'USR-001',
+  name: 'Admin Manager',
+  email: 'admin@ravisales.com',
+  role: 'admin',
+  token: 'mock-admin-token'
+};
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem('ravi_sales_user');
-    return saved ? JSON.parse(saved) : {
-      id: 'USR-001',
-      name: 'Admin Manager',
-      email: 'admin@ravisales.com',
-      role: 'admin',
-      token: 'mock-admin-token'
-    };
+    try {
+      const saved = localStorage.getItem('ravi_sales_user');
+      if (saved && saved !== 'undefined' && saved !== 'null') {
+        return JSON.parse(saved);
+      }
+    } catch (e) {
+      console.warn('Failed to parse saved user from localStorage:', e);
+    }
+    return DEFAULT_ADMIN;
   });
 
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (user) {
-      localStorage.setItem('ravi_sales_user', JSON.stringify(user));
-      localStorage.setItem('ravi_sales_token', user.token || 'mock-token');
-    } else {
-      localStorage.removeItem('ravi_sales_user');
-      localStorage.removeItem('ravi_sales_token');
+    try {
+      if (user) {
+        localStorage.setItem('ravi_sales_user', JSON.stringify(user));
+        localStorage.setItem('ravi_sales_token', user.token || 'mock-token');
+      } else {
+        localStorage.removeItem('ravi_sales_user');
+        localStorage.removeItem('ravi_sales_token');
+      }
+    } catch (e) {
+      console.warn('Failed to write user to localStorage:', e);
     }
   }, [user]);
 
